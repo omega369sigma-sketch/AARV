@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AARV – Gaming accessories</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2314161F'/%3E%3Cpath fill='white' fill-rule='evenodd' transform='translate(17.5 35.8) scale(.2736)' d='M198.3 174.7L123 71.3L136.3 52L109 17L0 175.3L49 175.3L97.7 106L99.7 107L149 175.3ZM125.3 0L125.7 2.3L150 32.3L211.7 32.3L219.7 35.3L227.3 42.7L230.7 51L230.3 58.3L227.7 64L219.3 69.7L210.7 71.3L154.3 71L153.3 72L256.3 206.7L339.7 77.7L299.3 77.3L257 143.7L254.7 145.3L222.3 102.7L223 101.3L239.7 98.3L249.7 93.7L259.3 84.3L265.3 70.7L266 61L262.3 46L254 32.3L240.3 14.3L229 5.3L222.7 2L216 0.3Z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E9ECF3;--surface:#F7F8FB;--ink:#14161F;--mute:#5B6072;--line:#CDD2DF;--c:#5B3DF5;--on:#fff;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181A24;--surface:#222534;--ink:#EEF0F7;--mute:#9AA0B6;--line:#343850}}
+:root[data-theme="dark"]{--bg:#181A24;--surface:#222534;--ink:#EEF0F7;--mute:#9AA0B6;--line:#343850}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Unbounded,Manrope,sans-serif;font-weight:700;letter-spacing:-.02em;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.brand{display:block;color:var(--ink);height:38px;aspect-ratio:796/207}
+.brand.sm{height:24px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{font-size:26px;letter-spacing:.08em}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:var(--mute);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--ink)}
+.cart{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:8px 16px;font-weight:700}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:40px 0 72px}
+h1{font-size:clamp(36px,6vw,68px);line-height:1.04}
+.hero p{max-width:44ch;color:var(--mute);font-size:18px;margin:20px 0 28px}
+.btn{display:inline-block;background:var(--c);color:var(--on);border:0;border-radius:12px;padding:14px 24px;font-weight:700;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.stage{position:relative;background:var(--surface);border-radius:32px;padding:24px;text-align:center;perspective:900px;border:1px solid var(--line)}
+.stage::before{content:"";position:absolute;inset:0;border-radius:32px;background:radial-gradient(circle at var(--mx,50%) var(--my,40%),color-mix(in srgb,var(--c) 28%,transparent),transparent 60%);pointer-events:none;transition:background .3s}
+#mouse{width:min(240px,60%);cursor:pointer;transition:transform .12s ease-out;position:relative;touch-action:manipulation}
+#mouse .half{fill:var(--c);opacity:0;transition:opacity .08s}
+#mouse .half.on{opacity:.55}
+.sw{display:flex;gap:10px;justify-content:center;margin-top:8px;position:relative}
+.sw button{width:30px;height:30px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.hint{color:var(--mute);font-size:14px;margin:12px 0 0;position:relative}
+.hint b{color:var(--ink)}
+section{padding:56px 0}
+h2{font-size:clamp(26px,4vw,40px);margin-bottom:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tabs button{background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-weight:500}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:20px}
+.card{background:var(--surface);border-radius:20px;padding:18px;border:1px solid var(--line);display:flex;flex-direction:column}
+.card .art{height:150px;border-radius:14px;background:var(--bg);display:grid;place-items:center;transition:background .2s}
+.card:hover .art{background:color-mix(in srgb,var(--p) 18%,var(--bg))}
+.card svg{width:110px;height:110px;fill:none;stroke:var(--p);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:16px;margin:16px 0 4px}
+.card small{color:var(--mute);flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.row b{font-size:18px}
+.add{background:transparent;border:1.5px solid var(--ink);border-radius:10px;padding:7px 14px;font-weight:700}
+.add:hover{background:var(--ink);color:var(--bg)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat div{border-top:2px solid var(--ink);padding-top:14px}
+.feat h3{font-size:17px;margin-bottom:6px}
+.feat p{margin:0;color:var(--mute)}
+.news{background:var(--ink);color:var(--bg);border-radius:32px;padding:48px;display:flex;gap:24px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.news form{display:flex;gap:8px;flex-wrap:wrap}
+.news input{padding:13px 16px;border-radius:12px;border:0;min-width:240px;font:inherit;background:#fff;color:#14161F}
+.news .btn{background:#fff;color:#14161F}
+footer{padding:32px 0 48px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;transition:transform .25s;font-weight:500;z-index:5}
+#toast.show{transform:translate(-50%,0)}
+.ann{background:var(--c);color:var(--on);text-align:center;font-weight:500;font-size:14px;padding:9px 44px;position:relative;transition:background .3s}
+.ann button{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:inherit;font-size:20px;line-height:1;padding:4px 8px}
+.srch{flex:1;max-width:300px;margin:0 20px}
+.srch input{width:100%;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
+.ico{background:transparent;border:1px solid var(--line);border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-size:16px}
+.strip{display:flex;gap:28px;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--mute);font-size:14px;font-weight:500}
+.strip b{color:var(--ink)}
+@media (max-width:820px){.srch{margin:0 10px}.hero{grid-template-columns:1fr}.feat{grid-template-columns:1fr}nav a{display:none}.news{padding:32px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="lg" d="M198.3 174.7L123 71.3L136.3 52L109 17L0 175.3L49 175.3L97.7 106L99.7 107L149 175.3ZM125.3 0L125.7 2.3L150 32.3L211.7 32.3L219.7 35.3L227.3 42.7L230.7 51L230.3 58.3L227.7 64L219.3 69.7L210.7 71.3L154.3 71L153.3 72L256.3 206.7L339.7 77.7L299.3 77.3L257 143.7L254.7 145.3L222.3 102.7L223 101.3L239.7 98.3L249.7 93.7L259.3 84.3L265.3 70.7L266 61L262.3 46L254 32.3L240.3 14.3L229 5.3L222.7 2L216 0.3ZM500.6 126.5L513.4 127.3L537 92.5L539.4 90.9L564.2 127.3L577 126.9L543.8 79.3L533.8 79.3ZM720.6 78.9L753.8 127.3L763 127.3L795.4 80.5L795 78.9L783.8 78.9L759.4 114.5L757.4 114.9L733.4 79.3ZM617.4 79.7L617.8 88.5L661.4 88.5L665.8 90.5L668.2 94.9L665.8 101.3L660.6 103.7L617.4 104.5L617.4 127.3L627.8 126.9L627.8 114.1L629.4 112.9L644.6 112.9L664.6 127.7L678.6 127.3L662.2 114.1L673.4 108.5L678.2 100.5L678.6 92.5L673.4 83.3L662.2 78.9ZM389 126.1L389.8 127.7L401.8 127.3L427 90.9L451.8 127.3L464.6 127.3L431.4 78.9L423.4 78.9L419.8 81.3Z"/></defs></svg>
+<div class="ann" id="ann"><span id="annt">Free shipping on orders over $75</span><button id="annx" aria-label="Close announcement">×</button></div>
+<div class="wrap">
+<header>
+  <a href="#" aria-label="AARV"><svg class="brand" viewBox="0 0 796 207" fill="currentColor" fill-rule="evenodd" role="img" aria-label="AARV"><use href="#lg"/></svg></a>
+  <div class="srch"><input type="search" id="q" placeholder="Search mice, keyboards…" aria-label="Search products"></div>
+  <nav><a href="#shop">Shop</a><a href="#why">Why AARV</a><a href="#join">Join</a><a href="#join">Support</a>
+  <button class="ico" id="theme" aria-label="Switch light or dark theme">◐</button>
+  <button class="cart" id="cart" aria-label="Cart">Cart (<span id="count">0</span>)</button></nav>
+</header>
+<div class="strip"><span><b>30-day</b> returns</span><span><b>2-year</b> warranty</span><span><b>Ships</b> in 24 hours</span><span><b>4.8/5</b> from 12,000 players</span></div>
+
+<div class="hero">
+  <div>
+    <h1>Gear that disappears in your hands.</h1>
+    <p>Light mice, quiet keyboards and clear headsets, tuned for long sessions and fast reactions.</p>
+    <a class="btn" href="#shop">Shop gear</a>
+  </div>
+  <div class="stage" id="stage">
+    <svg id="mouse" viewBox="0 0 300 420" role="img" aria-label="AARV Vyre wireless mouse. Click it to test the buttons.">
+      <defs><clipPath id="b"><path id="body" d="M150 20C80 20 55 80 55 170V290C55 370 100 405 150 405S245 370 245 290V170C245 80 220 20 150 20Z"/></clipPath></defs>
+      <use href="#body" fill="var(--bg)" stroke="var(--ink)" stroke-width="6"/>
+      <g clip-path="url(#b)"><rect class="half" id="L" x="0" y="0" width="150" height="170"/><rect class="half" id="R" x="150" y="0" width="150" height="170"/></g>
+      <path d="M150 20V170M55 170Q150 195 245 170" fill="none" stroke="var(--ink)" stroke-width="4"/>
+      <rect x="138" y="68" width="24" height="58" rx="12" fill="var(--c)"/>
+      <path d="M95 360Q150 390 205 360" fill="none" stroke="var(--c)" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+    <div class="sw" role="group" aria-label="Colorway"></div>
+    <p class="hint"><b>Vyre</b> wireless mouse. Click the left or right side. Clicks tested: <b id="clicks">0</b></p>
+  </div>
+</div>
+
+<section id="shop">
+  <h2>Shop the lineup</h2>
+  <div class="tabs" role="group" aria-label="Filter by category"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="why">
+  <h2>Built for long sessions</h2>
+  <div class="feat">
+    <div><h3>Light by design</h3><p>Our mice start at 58 g so your wrist stays fresh through the third hour.</p></div>
+    <div><h3>Tested by players</h3><p>Every product goes through 200 hours of ranked play before it ships.</p></div>
+    <div><h3>Easy returns</h3><p>Not feeling it? Send it back within 30 days for a full refund.</p></div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="news">
+    <div><h2 style="margin:0 0 6px">Get first dibs on drops</h2><span id="msg">New colorways and restocks, one email a month.</span></div>
+    <form id="nf"><input type="email" id="em" placeholder="you@email.com" aria-label="Email address" required><button class="btn" type="submit">Join the list</button></form>
+  </div>
+</section>
+
+<footer><svg class="brand sm" viewBox="0 0 796 207" fill="currentColor" fill-rule="evenodd" role="img" aria-label="AARV"><use href="#lg"/></svg><span>Gaming accessories. Made to be forgotten mid-game.</span></footer>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const colors={Violet:'#5B3DF5',Coral:'#F0603A',Mint:'#12A87A',Sky:'#1C8FE0'};
+const icons={
+ Mice:'<path d="M55 20C25 20 15 40 15 70v22c0 14 14 22 40 22s40-8 40-22V70C95 40 85 20 55 20ZM55 20v38M55 34v10"/>',
+ Keyboards:'<rect x="8" y="30" width="94" height="50" rx="10"/><path d="M22 45h4M38 45h4M54 45h4M70 45h4M86 45h4M22 58h4M38 58h4M54 58h4M70 58h4M34 70h42"/>',
+ Headsets:'<path d="M20 70V55a35 35 0 0 1 70 0v15"/><rect x="12" y="62" width="20" height="30" rx="8"/><rect x="78" y="62" width="20" height="30" rx="8"/>',
+ Pads:'<rect x="8" y="28" width="94" height="58" rx="12"/><path d="M22 70c14-20 24 8 38-10s22 6 28-6"/>'};
+const products=[
+ ['Vyre','Wireless mouse, 58 g','Mice',69,'#5B3DF5'],
+ ['Kade','Ergonomic wireless mouse','Mice',59,'#F0603A'],
+ ['Orin 75','Compact wireless keyboard','Keyboards',129,'#12A87A'],
+ ['Slate 60','Hot-swap 60% keyboard','Keyboards',99,'#1C8FE0'],
+ ['Halo','Wireless headset, 40 h battery','Headsets',149,'#5B3DF5'],
+ ['Drift','Wired headset with clear mic','Headsets',79,'#F0603A'],
+ ['Loom XL','Desk mat, 900 × 400 mm','Pads',39,'#12A87A'],
+ ['Tile','Control mousepad','Pads',24,'#1C8FE0']];
+let cat='All',n=0,tt,q='';
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1800)}
+function render(){
+ const list=products.filter(p=>(cat==='All'||p[2]===cat)&&(p[0]+' '+p[1]+' '+p[2]).toLowerCase().includes(q));
+ $('#grid').innerHTML=!list.length?'<p>No products match that search. Try another word.</p>':list.map((p,i)=>
+  `<article class="card" style="--p:${p[4]}"><div class="art"><svg viewBox="0 0 110 110" aria-hidden="true">${icons[p[2]]}</svg></div><h3>${p[0]}</h3><small>${p[1]}</small><div class="row"><b>$${p[3]}</b><button class="add" data-n="${p[0]}">Add to cart</button></div></article>`).join('');
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cat));
+}
+$('.tabs').innerHTML=['All','Mice','Keyboards','Headsets','Pads'].map(c=>`<button data-c="${c}">${c==='Pads'?'Mousepads':c}</button>`).join('');
+$('.tabs').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;render()}};
+$('#grid').onclick=e=>{const b=e.target.closest('.add');if(b){n++;$('#count').textContent=n;toast(b.dataset.n+' added to cart')}};
+$('#cart').onclick=()=>toast(n?`${n} item${n>1?'s':''} in your cart`:'Your cart is empty. Add something from the lineup.');
+// colorways
+$('.sw').innerHTML=Object.entries(colors).map(([k,v],i)=>`<button style="background:${v}" aria-label="${k}" aria-pressed="${i===0}" data-v="${v}"></button>`).join('');
+$('.sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.style.setProperty('--c',b.dataset.v);document.querySelectorAll('.sw button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+// mouse tilt + click test
+const st=$('#stage'),m=$('#mouse');let clicks=0;
+st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ st.style.setProperty('--mx',x*100+'%');st.style.setProperty('--my',y*100+'%');
+ m.style.transform=`rotateY(${(x-.5)*24}deg) rotateX(${(.5-y)*18}deg)`});
+st.addEventListener('pointerleave',()=>m.style.transform='');
+m.addEventListener('pointerdown',e=>{const r=m.getBoundingClientRect(),y=(e.clientY-r.top)/r.height;
+ if(y>.4)return;const side=e.clientX<r.left+r.width/2?'#L':'#R';$(side).classList.add('on');clicks++;$('#clicks').textContent=clicks;
+ setTimeout(()=>$(side).classList.remove('on'),130)});
+$('#nf').onsubmit=e=>{e.preventDefault();$('#msg').textContent='You are on the list. Watch your inbox for the next drop.';$('#em').value=''};
+$('#q').oninput=e=>{q=e.target.value.trim().toLowerCase();render()};
+$('#q').onkeydown=e=>{if(e.key==='Enter')$('#shop').scrollIntoView()};
+$('#theme').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+$('#annx').onclick=()=>$('#ann').remove();
+const msgs=['Free shipping on orders over $75','New: Vyre mouse in four colorways','30-day returns on every order'];let mi=0;
+setInterval(()=>{mi=(mi+1)%msgs.length;const a=$('#annt');if(a)a.textContent=msgs[mi]},4000);
+render();
+</script>
+</body>
+</html>
